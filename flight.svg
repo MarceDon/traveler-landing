@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+<style>
+.trail { fill: none; stroke: #5ab9fc; stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; opacity: .55; animation: fade 14s linear infinite; }
+.reveal { fill: none; stroke: #fff; stroke-width: 14; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: reveal 14s linear infinite; }
+.plane { fill: #e9edf3; animation: fly 14s linear infinite; }
+@keyframes reveal { 0% { stroke-dashoffset: 1; } 80%, 100% { stroke-dashoffset: 0; } }
+@keyframes fade { 0%, 80% { opacity: .55; } 100% { opacity: 0; } }
+@keyframes fly {
+0% { transform: translate(-140px, 700px) rotate(-1.1deg); }
+5% { transform: translate(-28.2px, 695.7px) rotate(-3.2deg); }
+10% { transform: translate(83.5px, 687.4px) rotate(-5.3deg); }
+15% { transform: translate(194.6px, 675px) rotate(-7.4deg); }
+20% { transform: translate(305.8px, 658.7px) rotate(-9.4deg); }
+25% { transform: translate(415.8px, 638.6px) rotate(-11.2deg); }
+30% { transform: translate(524.9px, 615.2px) rotate(-13deg); }
+35% { transform: translate(633.3px, 588.6px) rotate(-14.6deg); }
+40% { transform: translate(741.2px, 559px) rotate(-16deg); }
+45% { transform: translate(848.6px, 526.8px) rotate(-17.4deg); }
+50% { transform: translate(954.6px, 492.5px) rotate(-18.5deg); }
+55% { transform: translate(1061px, 455.7px) rotate(-19.6deg); }
+60% { transform: translate(1165.9px, 417.4px) rotate(-20.5deg); }
+65% { transform: translate(1270.1px, 377.6px) rotate(-21.3deg); }
+70% { transform: translate(1374.5px, 336px) rotate(-22.1deg); }
+75% { transform: translate(1477.8px, 293.4px) rotate(-22.7deg); }
+80%, 100% { transform: translate(1580px, 250px) rotate(-23.3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail, .reveal, .plane { animation: none; }
+  .reveal { stroke-dashoffset: .5; }
+  .plane { transform: translate(741.2px, 559px) rotate(-16deg); }
+}
+</style>
+<defs>
+<mask id="m" maskUnits="userSpaceOnUse" x="-200" y="0" width="1900" height="900"><path class="reveal" pathLength="1" d="M-140 700 C 360 690, 860 560, 1580 250"/></mask>
+</defs>
+<g mask="url(#m)"><path class="trail" d="M-140 700 C 360 690, 860 560, 1580 250"/></g>
+<g class="plane"><path transform="scale(1.15)" d="M30 0C30-2.5 26-3.5 22-3.5H6L-6-28h-6l8 24.5H-20l-6-8.5h-4l3 9-2 3 2 3-3 9h4l6-8.5h16l-8 24.5h6L6 3.5h16C26 3.5 30 2.5 30 0z"/></g>
+</svg>

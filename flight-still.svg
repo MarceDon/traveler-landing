@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+<defs>
+<mask id="m" maskUnits="userSpaceOnUse" x="-200" y="0" width="1900" height="900"><path fill="none" stroke="#fff" stroke-width="14" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset=".5" d="M-140 700 C 360 690, 860 560, 1580 250"/></mask>
+</defs>
+<g mask="url(#m)"><path fill="none" stroke="#5ab9fc" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" opacity=".55" d="M-140 700 C 360 690, 860 560, 1580 250"/></g>
+<g fill="#e9edf3" transform="translate(741.2 559) rotate(-16)"><path transform="scale(1.15)" d="M30 0C30-2.5 26-3.5 22-3.5H6L-6-28h-6l8 24.5H-20l-6-8.5h-4l3 9-2 3 2 3-3 9h4l6-8.5h16l-8 24.5h6L6 3.5h16C26 3.5 30 2.5 30 0z"/></g>
+</svg>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="it" data-type="software" data-radius="round" data-ground="sky" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traveler: app gratuita per organizzare viaggi fai-da-te</title>
+<meta name="description" content="Traveler confronterà voli e alloggi per costo totale e ti accompagnerà fino al ricordo del viaggio. È in sviluppo.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Traveler: app gratuita per organizzare viaggi fai-da-te">
+<meta property="og:description" content="Voli e alloggi confrontati per costo totale. In sviluppo.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d14">
+<!-- <link rel="canonical" href="https://[il dominio di Traveler]/"> : quando il dominio sarà scelto (#19) -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<!-- Geist e Geist Mono (OFL, fonts/OFL-Geist.txt) serviti dal sito: nessuna richiesta a Google Fonts -->
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Geist"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("fonts/geist-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("fonts/geist-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("fonts/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("fonts/geist-mono-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+</style>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<!-- page CSS: the plane's layer inside the hero (a visual of its own) and the diagram panel's height -->
+<style>
+  main > section.hero > img.layer.flight { top: var(--nav); height: calc(100% - var(--nav)); }
+  .hero__in { position: relative; }
+  .hero__in > .flight__pause { right: 0; bottom: 0; }
+  #contact .close__word { line-height: 1.04; }
+  #funzioni .panel { --p-h: 472px; }
+  #funzioni .features-list { display: grid; gap: var(--s-6); align-content: start; }
+  #funzioni .features-list h3 { font-size: var(--t-card); margin: 0 0 var(--s-2); }
+  #funzioni .features-list p { margin: 0; }
+  @media (max-width: 1023px) { #funzioni .panel { --p-h: 340px; } }
+  @media (max-width: 639px) { #funzioni .panel { --p-h: 260px; } #funzioni .features-list { gap: var(--s-5); } }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero statement (bg-horizon, the ground on a dark page), nav nav-centre (nav-mega dealt; no photograph for its menu card, dealt again without it), close close-word, footer footer-statement, rhythm dark-band, buttons arrow, mark arc
+     palette blue-black-cornflower: a night sky with a sky-blue accent, the colours of a flight leaving after dark; type geist; radius round (a consumer app); lit ground sky
+     moments: iris-opens on #funzioni (the one ground-inverse section)
+     the plane: the user's own ask, an animated SVG layer (flight.svg, CSS keyframes) with its pause button -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Vai al contenuto</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Traveler</a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#funzioni">Vedi cosa farà Traveler<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--statement bg-horizon" data-enter aria-labelledby="hero-h">
+    <img class="layer flight" src="flight.svg" alt="" aria-hidden="true" data-still="flight-still.svg" fetchpriority="high">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div>
+        <h1 id="hero-h">App gratuita per organizzare viaggi fai-da-te</h1>
+        <p class="hero__lead">Dici dove e quando vorresti partire, e Traveler ti mostra 5 proposte di voli e alloggi ordinate per costo totale. La stiamo ancora costruendo.</p>
+        <p class="hero__lead t-small muted" lang="en">Traveler is a trip planner in the making. Coming soon.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#funzioni">Vedi cosa farà Traveler<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+      <dl class="hero__facts">
+        <div><dt>Prezzo</dt><dd>Gratis</dd></div>
+        <div><dt>Lingua</dt><dd>Italiano</dd></div>
+        <div><dt>Dove</dt><dd>Browser e telefono</dd></div>
+        <div><dt>Stato</dt><dd>In sviluppo</dd></div>
+      </dl>
+      <button class="loop-pause flight__pause" type="button" aria-label="Ferma l'aereo" aria-pressed="false" data-flight-pause>
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg>
+      </button>
+    </div></div>
+  </section>
+
+  <section class="section ground-inverse" id="funzioni" aria-labelledby="funzioni-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="funzioni-h">Cosa farà Traveler. <span class="muted">Dalla prima idea al ricordo del viaggio.</span></h2>
+      </div>
+      <div class="grid">
+        <div class="features-list span-5">
+          <div>
+            <h3>Cerca anche senza una meta</h3>
+            <p>Scegli «Ovunque», un periodo e quanti giorni: Traveler trova le mete con voli dal tuo aeroporto.</p>
+          </div>
+          <div>
+            <h3>Confronta varie proposte per costo totale</h3>
+            <p>Voli per tutti i viaggiatori più alloggi, tasse incluse, filtrati per posizione, punteggio, colazione e cancellazione gratuita.</p>
+          </div>
+          <div>
+            <h3>Prenota sui siti che conosci</h3>
+            <p>Ogni volo e alloggio ha il suo link: prenoti direttamente dal fornitore, mai dentro l'app.</p>
+          </div>
+          <div>
+            <h3>Prepara il viaggio giorno per giorno</h3>
+            <p>Un itinerario da modificare, una checklist per valigia e documenti e, alla fine, un recap con le tue foto.</p>
+          </div>
+        </div>
+        <div class="panel span-6 start-7">
+          <div class="dg" data-diagram><script type="application/json">{"layout": "lanes", "alt": "La tua ricerca entra in Traveler, che cerca voli, alloggi e posizione e restituisce le proposte ordinate per costo totale.", "curve": "curve",
+            "input": {"label": "La tua ricerca", "icon": "ui:search", "meta": "dove e quando"},
+            "core": {"label": "Traveler", "icon": "ui:compass"},
+            "lanes": [{"label": "Voli", "icon": "ui:plane", "meta": "andata e ritorno"}, {"label": "Alloggi", "icon": "ui:bed-double", "meta": "tutte le notti"}, {"label": "Posizione", "icon": "ui:map-pin", "meta": "centro e metro"}],
+            "output": {"label": "Proposte", "icon": "ui:list-ordered", "meta": "per costo totale", "done": true}}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Ci stiamo preparando a farvi viaggiare</h2><p class="t-lead">Traveler è in sviluppo e per ora non ha una data di uscita.</p></div>
+      </div>
+      <p class="close__word" aria-hidden="true">Traveler</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Traveler</a>
+          <p class="footer__lede">Un'app per viaggi fai-da-te, ancora in sviluppo.</p>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Traveler</span>
+        <span>Nessun cookie, nessun dato raccolto.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script>
+  // the plane: an animated SVG layer (flight.svg). The disc swaps it for the still picture and back;
+  // under reduced motion the still one shows from the start (flight.svg also rests by itself there).
+  (() => {
+    const img = document.querySelector('img.flight');
+    const btn = document.querySelector('[data-flight-pause]');
+    if (!img || !btn) return;
+    const moving = img.getAttribute('src'), still = img.dataset.still;
+    const rm = matchMedia('(prefers-reduced-motion: reduce)');
+    const icons = { pause: 'M3 2h3v10H3zM8 2h3v10H8z', play: 'M4 2l8 5-8 5z' };
+    const set = paused => {
+      img.src = paused ? still : moving;
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', paused ? "Fai ripartire l'aereo" : "Ferma l'aereo");
+      btn.querySelector('path').setAttribute('d', paused ? icons.play : icons.pause);
+    };
+    if (rm.matches) img.src = still;
+    rm.addEventListener('change', e => set(e.matches));
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-pressed') !== 'true'));
+  })();
+</script>
+</body>
+</html>
